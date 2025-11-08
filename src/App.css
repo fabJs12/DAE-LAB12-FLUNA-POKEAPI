@@ -1,38 +1,211 @@
+:root {
+  --accent1: #c92f14;
+  --accent2: #ffffff;
+  --card-bg: #141b2e;
+  --muted: #b4bed1;
+  --glass: rgba(255,255,255,0.07);
+}
+
 .App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  background: var(--accent2);
+  color: #f1f5ff;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+.app-header {
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  padding: 28px 0;
+  box-shadow: 0 6px 18px rgba(11, 14, 26, 0.45);
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.header-inner h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.subtitle {
+  margin-top: 6px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+}
+
+.main-content {
+  flex: 1;
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 16px 60px;
+  width: 100%;
+}
+
+.app-footer {
+  text-align: center;
+  padding: 12px 0;
+  color: var(--muted);
+  font-size: 13px;
+  background: transparent;
+}
+
+/* --- CONTROLES --- */
+
+.controls .card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(6px);
+}
+
+.search-input,
+.form-select,
+.form-control {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #050505 !important;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+}
+
+.search-input::placeholder,
+.form-control::placeholder {
+  color: rgba(8, 7, 7, 0.7);
+}
+
+.form-select option {
+  color: #000;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--accent1);
+  box-shadow: 0 0 6px rgba(11, 110, 253, 0.6);
+}
+
+/* Ajustes columnas */
+@media (min-width: 768px) {
+  .controls .col-md-5 {
+    flex: 0 0 40%;
+  }
+  .controls .col-md-2 {
+    flex: 0 0 20%;
+  }
+}
+
+
+.character-card {
+  border-radius: 12px;
+  overflow: hidden;
+  border: none;
+  background: var(--card-bg);
+  box-shadow: 0 8px 24px rgba(3, 7, 18, 0.6);
+  transition: transform .18s ease, box-shadow .18s ease;
+  position: relative;
+}
+
+.character-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 14px 36px rgba(3, 7, 18, 0.75);
+}
+
+.card-top-gradient {
+  height: 6px;
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+}
+
+.avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  font-weight: 700;
+  font-size: 20px;
+  margin-right: 12px;
+  color: #fff;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+  border: 1px solid rgba(255,255,255,0.08);
 }
 
-.App-link {
-  color: #61dafb;
+.stat-badge {
+  font-size: 12px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.15) !important;
+  color: #fff !important;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.meta small {
+  color: var(--muted);
+}
+
+@media (max-width: 767px) {
+  .header-inner h1 { font-size: 20px; }
+  .search-input { height: 42px; }
+}
+
+/* --- Estilos tema Pokémon --- */
+.pokemon-app {
+  --poke-yellow: #FFCB05; /* Pikachu yellow */
+  --poke-red: #CC0000;    /* Ash/Logo red */
+  --poke-blue: #2A75BB;   /* Pokéball blue */
+  background: linear-gradient(180deg, #fff7e6 0%, #ffeaa7 40%);
+  color: #222;
+  padding: 18px;
+  border-radius: 10px;
+}
+
+.pokemon-title {
+  color: var(--poke-red);
+  font-weight: 800;
+  text-shadow: 1px 1px 0 rgba(255,255,255,0.6);
+}
+
+.search-row .form-control,
+.search-row .form-select {
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 4px 10px rgba(42,117,187,0.06);
+}
+
+.pokemon-card {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid rgba(0,0,0,0.06);
+  background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(250,250,250,0.92));
+  box-shadow: 0 10px 30px rgba(10,20,40,0.08);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.pokemon-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(10,20,40,0.12);
+}
+
+.pokemon-img {
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(42,117,187,0.06), rgba(204,0,0,0.03));
+  padding: 4px;
+}
+
+.card-title {
+  color: var(--poke-blue);
+  font-weight: 700;
+}
+
+.pokemon-card .card-text strong {
+  color: var(--poke-red);
+}
+
+/* pequeños ajustes responsive */
+@media (max-width: 576px) {
+  .pokemon-app { padding: 8px; }
+  .pokemon-img { width: 56px !important; }
 }

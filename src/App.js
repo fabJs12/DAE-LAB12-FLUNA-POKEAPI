@@ -1,25 +1,22 @@
-import logo from './logo.svg';
-import './App.css';
+import React from 'react'
+import './App.css'
+import CharacterList from './CharacterList'
 
 function App() {
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+      <header className="app-header">
+        <div className="header-inner">
+          <h1>Galería — Pokemones</h1>
+          <p className="subtitle">Busca, filtra y explora todos los pokemones</p>
+        </div>
       </header>
+      <main className="main-content">
+        <CharacterList />
+      </main>
+      <footer className="app-footer">Laboratorio AJAX y Servicios Web — Desarrollo de Aplicaciones Empresariales</footer>
     </div>
-  );
+  )
 }
 
-export default App;
+export default App
